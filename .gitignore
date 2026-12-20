@@ -1,0 +1,21 @@
+# Local toolchains, worktrees, and generated benchmark fixtures
+.tools/
+.worktrees/
+docs/rnd/gallery-desktop-stack/bench/fixtures/
+docs/rnd/gallery-desktop-stack/bench/tmp/
+
+# Build outputs
+bin/
+obj/
+target/
+node_modules/
+dist/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+*.user
+*.suo
+.vs/
+.env
+.env.*
