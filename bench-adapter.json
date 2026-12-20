@@ -1,0 +1,9 @@
+{
+  "variant": "avalonia",
+  "cli_cmd": "bin/Release/net10.0/GalleryAvalonia.exe",
+  "cli_base_args": [],
+  "ui_cmd": "bin/Release/net10.0/GalleryAvalonia.exe",
+  "ui_base_args": [],
+  "source_dirs": ["src"],
+  "build_cmd": "dotnet build -c Release"
+}

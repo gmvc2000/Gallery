@@ -1,0 +1,104 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="clr-namespace:GalleryAvalonia.UI"
+        x:Class="GalleryAvalonia.UI.MainWindow"
+        Title="Gallery — Avalonia Skia PoC"
+        Width="1200"
+        Height="800"
+        Background="#111317">
+  <Grid RowDefinitions="48,*">
+    <Border Grid.Row="0" Background="#181B22" BorderBrush="#262B36" BorderThickness="0,0,0,1" Padding="16,0">
+      <DockPanel LastChildFill="True">
+        <TextBlock Text="Gallery Timeline (Avalonia 11 + Skia)"
+                   VerticalAlignment="Center"
+                   FontWeight="SemiBold"
+                   FontSize="15"
+                   Foreground="#F3F4F6" />
+        <TextBlock x:Name="StatusText"
+                   DockPanel.Dock="Right"
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Right"
+                   FontSize="13"
+                   Foreground="#9CA3AF"
+                   Text="Loading..." />
+      </DockPanel>
+    </Border>
+
+    <ListBox x:Name="TimelineList"
+             Grid.Row="1"
+             Background="Transparent"
+             BorderThickness="0"
+             Padding="12,8"
+             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+             ScrollViewer.VerticalScrollBarVisibility="Auto">
+      <ListBox.ItemsPanel>
+        <ItemsPanelTemplate>
+          <VirtualizingStackPanel Orientation="Vertical" />
+        </ItemsPanelTemplate>
+      </ListBox.ItemsPanel>
+
+      <ListBox.Styles>
+        <Style Selector="ListBoxItem">
+          <Setter Property="Padding" Value="0,4" />
+          <Setter Property="Margin" Value="0" />
+          <Setter Property="Background" Value="Transparent" />
+          <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        </Style>
+        <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
+          <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter">
+          <Setter Property="Background" Value="Transparent" />
+        </Style>
+      </ListBox.Styles>
+
+      <ListBox.ItemTemplate>
+        <DataTemplate x:DataType="ui:PhotoRowChunk">
+          <ItemsControl ItemsSource="{Binding Tiles}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <UniformGrid Columns="5" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="ui:PhotoTile">
+                <Border Margin="4"
+                        Height="180"
+                        CornerRadius="6"
+                        ClipToBounds="True"
+                        Background="#1E222B"
+                        BorderBrush="#2A303D"
+                        BorderThickness="1">
+                  <Grid>
+                    <Image Source="{Binding Thumbnail}"
+                           Stretch="UniformToFill" />
+                    <Border VerticalAlignment="Top"
+                            HorizontalAlignment="Right"
+                            Margin="6"
+                            Padding="6,2"
+                            CornerRadius="4"
+                            Background="#B8000000"
+                            IsVisible="{Binding HasBadge}">
+                      <TextBlock Text="{Binding BadgeText}"
+                                 FontSize="10"
+                                 FontWeight="SemiBold"
+                                 Foreground="#F9FAFB" />
+                    </Border>
+                    <Border VerticalAlignment="Bottom"
+                            Padding="8,4"
+                            Background="#99000000">
+                      <TextBlock Text="{Binding DateLabel}"
+                                 FontSize="11"
+                                 Foreground="#E5E7EB"
+                                 TextTrimming="CharacterEllipsis" />
+                    </Border>
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+  </Grid>
+</Window>
