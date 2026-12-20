@@ -1,0 +1,13 @@
+{
+  "variant": "tauri-v2",
+  "cli_cmd": "target/release/gallery-bench.exe",
+  "cli_base_args": [],
+  "ui_cmd": "target/release/gallery-ui.exe",
+  "ui_base_args": [],
+  "source_dirs": [
+    "crates",
+    "src-tauri/src",
+    "dist"
+  ],
+  "build_cmd": "cargo build --release"
+}
