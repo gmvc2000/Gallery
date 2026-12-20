@@ -1,0 +1,5 @@
+﻿command: node_modules\electron\dist\electron.exe . --db C:\Users\costa\.gemini\antigravity\scratch\gallery\docs\rnd\gallery-desktop-stack\bench\fixtures\seeded-10k.db --bench-scroll
+exit_code: 0
+--- output ---
+UI_READY
+UI_SCROLL_DONE
