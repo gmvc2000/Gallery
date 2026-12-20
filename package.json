@@ -1,0 +1,14 @@
+{
+  "name": "gallery-poc-electron",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Gallery Phase 3 R&D PoC — Electron + Rust napi-rs native worker + LGPL FFmpeg sidecar",
+  "main": "src/main.js",
+  "scripts": {
+    "build:native": "cargo build --release --manifest-path native/Cargo.toml --target x86_64-pc-windows-gnu && node -e \"require('fs').copyFileSync('native/target/x86_64-pc-windows-gnu/release/gallery_native.dll', 'native/gallery_native.node')\"",
+    "start": "electron ."
+  },
+  "dependencies": {
+    "electron": "^35.0.0"
+  }
+}

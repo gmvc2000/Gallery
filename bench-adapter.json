@@ -1,0 +1,9 @@
+{
+  "variant": "electron",
+  "cli_cmd": "node",
+  "cli_base_args": ["src/cli.js"],
+  "ui_cmd": "node_modules/electron/dist/electron.exe",
+  "ui_base_args": ["."],
+  "source_dirs": ["src", "native/src"],
+  "build_cmd": "npm.cmd install --no-audit --no-fund; cargo build --release --manifest-path native/Cargo.toml --target x86_64-pc-windows-gnu; Copy-Item -Force native/target/x86_64-pc-windows-gnu/release/gallery_native.dll native/gallery_native.node"
+}

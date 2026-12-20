@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' file: http://127.0.0.1:* data:; media-src 'self' http://127.0.0.1:*; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <title>Gallery PoC — Electron + Rust napi-rs</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      background: #101114;
+      color: #e6e8ec;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+    }
+    header {
+      height: 44px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #23262e;
+      background: #14161b;
+      font-size: 13px;
+    }
+    .brand { font-weight: 600; letter-spacing: 0.2px; }
+    .meta { color: #9aa3b2; font-variant-numeric: tabular-nums; }
+    #viewport {
+      position: relative;
+      height: calc(100vh - 44px);
+      overflow-y: auto;
+      overflow-x: hidden;
+      will-change: scroll-position;
+    }
+    #spacer {
+      position: relative;
+      width: 100%;
+    }
+    #grid {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 8px 12px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      will-change: transform;
+    }
+    .tile {
+      position: relative;
+      height: 164px;
+      background: #1a1d24;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid #262a34;
+    }
+    .tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .badge {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      background: rgba(16, 17, 20, 0.78);
+      color: #f3f4f6;
+      letter-spacing: 0.4px;
+    }
+    .badge.live { color: #fcd34d; }
+    .caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 4px 6px;
+      font-size: 10px;
+      color: #d1d5db;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #liveOverlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+      flex-direction: column;
+      gap: 12px;
+    }
+    #liveOverlay.open { display: flex; }
+    #liveVideo {
+      max-width: 80vw;
+      max-height: 75vh;
+      border-radius: 8px;
+      background: #000;
+    }
+    #closeLive {
+      padding: 6px 14px;
+      border-radius: 6px;
+      border: 1px solid #3b4150;
+      background: #1f2430;
+      color: #fff;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Gallery &middot; Electron + Rust napi-rs</div>
+    <div class="meta" id="status">Loading SQLite WAL timeline...</div>
+  </header>
+  <main id="viewport">
+    <div id="spacer">
+      <div id="grid"></div>
+    </div>
+  </main>
+  <div id="liveOverlay">
+    <video id="liveVideo" controls playsinline></video>
+    <button id="closeLive" type="button">Close</button>
+  </div>
+  <script src="./renderer.js"></script>
+</body>
+</html>
